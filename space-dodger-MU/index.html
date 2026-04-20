@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Dodger</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game-shell" id="app">
+        <header class="game-header">
+            <h1 class="title">Space Dodger</h1>
+            <p class="subtitle">Esquiva los asteroides con <kbd>←</kbd> <kbd>→</kbd>. Opcional: <kbd>P</kbd> para pausa.</p>
+        </header>
+
+        <section class="hud" aria-live="polite">
+            <div class="hud-item">
+                <span class="hud-label">Puntuación</span>
+                <span class="hud-value" id="score">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Mejor</span>
+                <span class="hud-value" id="bestScore">0</span>
+            </div>
+        </section>
+
+        <div class="canvas-wrap">
+            <canvas id="game" width="480" height="640" role="img" aria-label="Área de juego: esquiva asteroides"></canvas>
+
+            <div id="overlayStart" class="overlay overlay--start" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+                <h2 id="startTitle" class="overlay__title">Space Dodger</h2>
+                <p class="overlay__text">Mueve la nave y aguanta el mayor tiempo posible. Cada segundo suma puntos; la dificultad aumenta con el tiempo.</p>
+                <button type="button" class="btn btn--primary" id="btnStart">Empezar</button>
+            </div>
+
+            <div id="overlayGameOver" class="overlay overlay--gameover hidden" role="dialog" aria-modal="true" aria-labelledby="goTitle" hidden>
+                <h2 id="goTitle" class="overlay__title">Fin de la partida</h2>
+                <p class="overlay__stats">Puntuación final: <strong id="finalScore">0</strong></p>
+                <p class="overlay__stats">Mejor marca: <strong id="overlayBest">0</strong></p>
+                <button type="button" class="btn btn--primary" id="btnRestart">Volver a jugar</button>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
